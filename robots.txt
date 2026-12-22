@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://twistedtolerancelabs.github.io/fourth-dimension-tap-company/sitemap.xml
