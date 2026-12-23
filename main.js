@@ -44,20 +44,20 @@ $$('form[data-form]').forEach(f=>f.addEventListener('submit',async ev=>{
   $$('[required]',f).forEach(i=>{
     const blank=!i.value.trim(),no=blank||!i.checkValidity(),id=i.id+'-err';$('#'+id)?.remove();
     i.setAttribute('aria-invalid',no);i.removeAttribute('aria-describedby');if(!no)return;
-    const n=el('p','err',i.type!=='email'?'Please add your name.':blank?'Please add your email.':'That email doesn’t look right. Check it and try again.');
+    const n=el('p','err',i.type!=='email'?'Please enter your name.':blank?'Please enter your email address.':'Please check your email address and try again.');
     n.id=id;i.setAttribute('aria-describedby',id);(i.closest('.row')||i).after(n);bad??=i;
   });
   msg.textContent='';if(bad){bad.focus();return;}
   const d=Object.fromEntries(new FormData(f)),list=f.dataset.form==='list';
   if(FD.endpoint){
     msg.textContent='Sending…';
-    try{const r=await fetch(FD.endpoint,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(!r.ok)throw new Error(r.status);f.reset();msg.textContent=list?'You’re on the list.':'Sent. We’ll write back soon.';}
-    catch{msg.textContent=`That didn’t send. Please email ${FD.email}.`;}
+    try{const r=await fetch(FD.endpoint,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(!r.ok)throw new Error(r.status);f.reset();msg.textContent=list?'Thank you. You are on the list.':'Thank you. We will be in touch soon.';}
+    catch{msg.textContent=`Your message could not be sent. Please write to ${FD.email}.`;}
     return;
   }
-  const sub=list?'Tell me about the next show':`Booking: ${d.type}`;
-  const body=list?`Please add me to the list for the next show: ${d.email}`:[`Name: ${d.name}`,`Email: ${d.email}`,`Event: ${d.type}`,`Date: ${d.date||'not set'}`,`Where: ${d.place||'not set'}`,'',d.note].join('\n');
-  msg.textContent=`Your email app should open with a note ready to send. If it doesn’t, write to ${FD.email}.`;
+  const sub=list?'Please add me to your list':`Booking inquiry: ${d.type}`;
+  const body=list?`Please let me know when the next show is announced. My email address is ${d.email}.`:[`Name: ${d.name}`,`Email: ${d.email}`,`Event: ${d.type}`,`Date: ${d.date||'to be decided'}`,`Location: ${d.place||'to be decided'}`,'',d.note].join('\n');
+  msg.textContent=`Your email app will open with a note ready to send. If it does not, please write to ${FD.email}.`;
   location.href=`mailto:${FD.email}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
 }));
 
