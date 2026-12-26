@@ -55,6 +55,7 @@ $$('form[data-form]').forEach(f=>f.addEventListener('submit',async ev=>{
   });
   msg.textContent='';if(bad){bad.focus();return;}
   const d=Object.fromEntries(new FormData(f)),list=f.dataset.form==='list';
+  msg.textContent='This form opens at launch.';return;                 // preview: nothing may send a message yet
   if(FD.endpoint){
     msg.textContent='Sending…';
     try{const r=await fetch(FD.endpoint,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(!r.ok)throw new Error(r.status);f.reset();msg.textContent=list?'Thank you. You are on the list.':'Thank you. We will be in touch soon.';}

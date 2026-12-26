@@ -202,3 +202,4 @@ body:has(.top.open){overflow:hidden}.top.open nav{display:flex}.top nav a:not(.b
 .perfs li{grid-template-columns:1fr auto}.perfs small{grid-column:1;grid-row:2}.perfs li>:last-child{grid-column:2;grid-row:1/3}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}@view-transition{navigation:none}}
+:where(a[data-mail]){text-decoration:underline}
